@@ -2,16 +2,16 @@
 
 <?xml-model href="rfc7991bis.rnc"?>
 <!DOCTYPE rfc [
-  <!ENTITY nbsp "&#160;">
-  <!ENTITY zwsp "&#8203;">
-  <!ENTITY nbhy "&#8209;">
-  <!ENTITY wj "&#8288;">
+  <!ENTITY nbsp    "&#160;">
+  <!ENTITY zwsp   "&#8203;">
+  <!ENTITY nbhy   "&#8209;">
+  <!ENTITY wj     "&#8288;">
 ]>
 
 <rfc
   xmlns:xi="http://www.w3.org/2001/XInclude"
   category="std"
-  docName="draft-ietf-6man-ipv6-neighbor-discovery-yang-08"
+  docName="draft-ietf-6man-ipv6-neighbor-discovery-yang-09"
   ipr="trust200902"
   obsoletes=""
   updates=""
@@ -84,37 +84,37 @@
   </front>
 
   <middle>
-    <section anchor="intro" title="Introduction">
+    <section anchor="intro">
+      <name>Introduction</name>
       <t>This document defines a YANG <xref target="RFC7950" /> data model "ietf-ipv6-nd" to
-        configure and manage IPv6 Neighbor Discovery (ND) and related functions, including IPv6
-        address resolution <xref
-          target="RFC4861" />, redirect function <xref target="RFC4861" />, proxy Neighbor
-        Advertisement <xref target="RFC4861" />, Neighbor Unreachability Detection (NUD) <xref
-          target="RFC4861" />, Duplicate Address Detection (DAD) <xref target="RFC4862" />, and
-        Enhanced Duplicate Address Detection <xref target="RFC7527" />. </t>
+        configure and manage IPv6 Neighbor Discovery (ND) and related functions. </t>
 
       <t>Basic neighbor management functionality is supported by the "ietf-ip" YANG data model <xref
-          target="RFC8344" />, and there is already a draft <xref
-          target="I-D.ietf-intarea-arp-yang-model" /> extending the basic ARP YANG functionality to
+          target="RFC8344" />, and <xref
+          target="I-D.ietf-intarea-arp-yang-model" /> extends the basic ARP YANG functionality to
         cover optional ARP features and related statistics, which applies only to IPv4. Thus, an
         extension for IPv6 is required to maintain the IPv6 Neighbor Cache entries. </t>
 
-      <t><xref target="RFC4861" /> specifies the Neighbor Discovery protocol for IPv6, and <xref
-          target="RFC4862" /> specifies related functions. This document covers IPv6 address
-        resolution <xref target="RFC4861" />, redirect function <xref target="RFC4861" />, proxy
-        Neighbor Advertisement <xref target="RFC4861" />, NUD <xref target="RFC4861" />, DAD <xref
-          target="RFC4862" />, and Enhanced DAD <xref
-          target="RFC7527" />. Other functions, such as Router and Prefix Discovery <xref
-          target="RFC4861" /> are covered by submodule "ietf-ipv6-router-advertisements" in <xref
-          target="RFC8349" />, and static neighbor cache entries and Stateless Address
-        Autoconfiguration <xref target="RFC4862" /> are covered by module "ietf-ip" in <xref
+      <t><xref target="RFC4861" /> specifies the Neighbor Discovery protocol for IPv6, while <xref
+          target="RFC4862" /> specifies IPv6 Stateless Address Autoconfiguration (SLAAC). This
+        document covers IPv6 address resolution, redirect function, proxy Neighbor Advertisement,
+        and NUD, as defined in <xref target="RFC4861" />, as well as DAD, as defined in <xref
+          target="RFC4862" />, and Enhanced DAD, as deined in <xref
+          target="RFC7527" />. </t>
+
+      <t> Other functions defined in these RFCs are covered by existing YANG data models.
+        Specifically, Router and Prefix Discovery <xref
+          target="RFC4861" /> are covered by submodule "ietf-ipv6-router-advertisements" <xref
+          target="RFC8349" />, and static Neighbor Cache entries and Stateless Address
+        Autoconfiguration <xref target="RFC4862" /> are covered by module "ietf-ip" <xref
           target="RFC8344" />. </t>
 
       <t> Neighbor Discovery Optimization for 6LoWPANs <xref target="RFC6775" /> and other related
         extensions, such as those specified in <xref target="RFC8505" />, <xref target="RFC8928" />,
         and <xref target="RFC9010" />, are out of scope of this document. </t>
 
-      <section title="Terminology">
+      <section>
+        <name>Terminology</name>
         <t>The following terms are defined in <xref target="RFC8342" />: </t>
         <ul spacing="normal">
           <li>configuration</li>
@@ -142,7 +142,7 @@
           <li>Neighbor Unreachability Detection</li>
         </ul>
 
-        <t>The following term is defined in <xref target="RFC4862" />: </t>
+        <t>The following terms are defined in <xref target="RFC4862" />: </t>
         <ul spacing="normal">
           <li>Duplicate Address Detection</li>
           <li>Stateless Address Autoconfiguration</li>
@@ -155,7 +155,8 @@
 
       </section>
 
-      <section title="Tree Diagrams">
+      <section>
+        <name>Tree Diagrams</name>
         <t>Tree diagrams used in this document follow the notation defined in <xref
             target="RFC8340" />.</t>
       </section>
@@ -163,29 +164,38 @@
     </section>
 
 
-    <section anchor="design" title="Design of the Data Model">
+    <section anchor="design">
+      <name>Design of the Data Model</name>
       <t>The YANG data model for IPv6 ND augments the "ietf-ip" <xref
           target="RFC8344" /> to provide per-interface configuration and management of IPv6 address
         resolution and redirect functions based on the IPv6 ND protocol, as well as other related
         functions, including proxy Neighbor Advertisement, NUD, DAD, and Enhanced DAD.</t>
 
-      <t>Note that the features related to ICMP Router and Prefix Discovery are outside the scope of
-        this module, since they have already been defined in the submodule
-        "ietf-ipv6-router-advertisements" <xref target="RFC8349" />. Static neighbor cache entries
-        and stateless address autoconfiguration <xref target="RFC4862" /> are also out of scope,
-        as they are covered by "ietf-ip"<xref target="RFC8344" />. </t>
+      <t>Note that the features related to ICMP Router and Prefix Discovery are out of scope of this
+        module, since they have already been defined in the submodule
+        "ietf-ipv6-router-advertisements" <xref target="RFC8349" />. Static Neighbor Cache entries
+        and SLAAC <xref target="RFC4862" /> are also out of scope, as
+        they are covered by "ietf-ip" <xref target="RFC8344" />. </t>
 
-      <section title="IPv6 Address Resolution and Redirect Function">
+      <section>
+        <name>IPv6 Address Resolution and Redirect Function</name>
         <t>The data model augments the "/if:interfaces/if:interface/ip:ipv6" path defined in the
-          "ietf-ip" module <xref target="RFC8344" /> for IPv6 ND protocol <xref target="RFC4861" />. </t>
+          "ietf-ip" module <xref target="RFC8344" /> for the IPv6 ND protocol <xref target="RFC4861" />. </t>
         <t>The "retrans-timer" leaf defines the interval of retransmitting Neighbor Solicitation
           messages when a node tries to learn the link-layer address of another node.</t>
-        <t>The "redirect" leaf enables the sending of Redirect messages.</t>
+        <t>The "redirect" leaf enables the sending of Redirect messages. The default behavior of
+          IPv6 Redirects may vary depending on the deployment scenario. <xref target="RFC4861" />
+          specifies the expected Redirect behavior, while <xref target="RFC8504" /> recommends
+          disabling Redirects by default on routers intended for core networks, but allows them to
+          be enabled by default on routers intended to support hosts on edge networks. Therefore,
+          this model does not specify a default value for the "redirect" leaf, leaving the default
+          behavior to the implementation and deployment requirements.</t>
         <t>The "statistics" container defines a collection of per-interface operational statistics
-          for each type of IPv6 ND messages.</t>
+          for each type of IPv6 ND message.</t>
       </section>
 
-      <section title="Neighbor Unreachability Detection">
+      <section>
+        <name>Neighbor Unreachability Detection</name>
         <t>The "reachable-time" leaf defines the time to confirm a neighbor's reachability for NUD.
           A neighbor's state changes from REACHABLE to STALE when there is no other reachability
           confirmation from the neighbor within the "reachable-time".</t>
@@ -193,16 +203,18 @@
           Solicitation messages used by NUD.</t>
       </section>
 
-      <section title="Proxy Neighbor Advertisement">
+      <section>
+        <name>Proxy Neighbor Advertisement</name>
         <t>The "proxy-na" leaf augmenting "ietf-ip" <xref target="RFC8344" /> defines the
-          configurations of proxy Neighbor Advertisements <xref target="RFC4861" />, which indicate
+          configuration of proxy Neighbor Advertisements <xref target="RFC4861" />, which indicate
           that a router is willing to accept packets not explicitly addressed to itself. After
           receiving a Neighbor Solicitation message whose destination address is not its own IPv6
           address, a proxy router replies to the source with a Neighbor Advertisement message
           carrying its own link-layer address and the IPv6 address of the original destination.</t>
       </section>
 
-      <section title="Duplicate Address Detection">
+      <section>
+        <name>Duplicate Address Detection</name>
         <t>The "dup-addr-detect-transmits" leaf, as defined in "ietf-ip" <xref target="RFC8344" />,
           indicates the number of consecutive Neighbor Solicitation messages sent while performing
           Duplicate Address Detection (DAD) <xref target="RFC4862" />. The value of
@@ -210,17 +222,20 @@
         <t>The "retrans-timer" leaf also indicates the interval for retransmitting Neighbor
           Solicitation messages during DAD.</t>
         <t>The "enhanced-dad" container augmenting "ietf-ip" <xref target="RFC8344" /> defines the
-          configurations for enhanced DAD <xref target="RFC7527" />, which is used to automatically
+          configuration for Enhanced DAD <xref target="RFC7527" />, which is used to automatically
           detect the looped-back IPv6 ND messages used in DAD. </t>
-        <t>The "auto-resolve" leaf enables automated action when a duplicate is
-          detected.
-          When enabled, a trusted router may log a system management message, drop the received ND
-          message, and
-          block the untrusted IPv6 host nodes from which the duplicate NS (DAD) or NA message was
-          received. </t>
+        <t>The "auto-resolve" leaf enables automated action when a genuine duplicate is detected by
+          Enhanced DAD. Section 5 of <xref
+            target="RFC7527" /> describes a use case in which a trusted router serves untrusted IPv6
+          host nodes. In such a scenario, automated actions may include logging a system management
+          message, dropping the received ND message, or blocking the node associated with the
+          duplicate NS (DAD) or NA message. The specific actions, including the scope and duration
+          of any blocking and the procedure for restoring service, are implementation-specific and
+          are out of scope of this model.</t>
       </section>
 
-      <section title="IPv6 Neighbor Discovery Data Model">
+      <section>
+        <name>IPv6 Neighbor Discovery Data Model</name>
         <t>This document defines the YANG module "ietf-ipv6-nd", which has the following structure.</t>
 
         <sourcecode type="yangtree" markers="false">
@@ -235,9 +250,9 @@ module: ietf-ipv6-nd
        +--rw proxy-na?         boolean
        +--rw enhanced-dad
        |  +--rw enable?         boolean
-       |  +--rw auto-resolve?   boolean
+       |  +--rw auto-resolve?   boolean {auto-resolve}?
        +--ro statistics
-          +--ro ns-stats
+          +--ro neighbor-solicitation
           |  +--ro in-pkts?                  yang:counter64
           |  +--ro out-pkts?                 yang:counter64
           |  +--ro drop-pkts?                yang:counter64
@@ -252,7 +267,7 @@ module: ietf-ipv6-nd
           |  +--ro drop-checksum-err-pkts?   yang:counter64
           |  +--ro drop-fragmented-pkts?     yang:counter64
           |  +--ro out-nud-pkts?             yang:counter64
-          +--ro na-stats
+          +--ro neighbor-advertisement
           |  +--ro in-pkts?                  yang:counter64
           |  +--ro out-pkts?                 yang:counter64
           |  +--ro drop-pkts?                yang:counter64
@@ -274,7 +289,7 @@ module: ietf-ipv6-nd
           |  +--ro out-unsolicited-pkts?     yang:counter64
           |  +--ro out-override-pkts?        yang:counter64
           |  +--ro out-nonoverride-pkts?     yang:counter64
-          +--ro rs-stats
+          +--ro router-solicitation
           |  +--ro in-pkts?                  yang:counter64
           |  +--ro out-pkts?                 yang:counter64
           |  +--ro drop-pkts?                yang:counter64
@@ -288,7 +303,7 @@ module: ietf-ipv6-nd
           |  +--ro drop-bad-option-pkts?     yang:counter64
           |  +--ro drop-checksum-err-pkts?   yang:counter64
           |  +--ro drop-fragmented-pkts?     yang:counter64
-          +--ro ra-stats
+          +--ro router-advertisement
           |  +--ro in-pkts?                  yang:counter64
           |  +--ro out-pkts?                 yang:counter64
           |  +--ro drop-pkts?                yang:counter64
@@ -302,7 +317,7 @@ module: ietf-ipv6-nd
           |  +--ro drop-bad-option-pkts?     yang:counter64
           |  +--ro drop-checksum-err-pkts?   yang:counter64
           |  +--ro drop-fragmented-pkts?     yang:counter64
-          +--ro redirect-stats
+          +--ro redirect
              +--ro in-pkts?                  yang:counter64
              +--ro out-pkts?                 yang:counter64
              +--ro drop-pkts?                yang:counter64
@@ -319,7 +334,8 @@ module: ietf-ipv6-nd
       </section>
     </section>
 
-    <section anchor="yangmodel" title="IPv6 Neighbor Discovery YANG Module">
+    <section anchor="yangmodel">
+      <name>IPv6 Neighbor Discovery YANG Module</name>
       <t>This section presents the YANG module of IPv6 Neighbor Discovery defined in this
         document.</t>
 
@@ -327,7 +343,7 @@ module: ietf-ipv6-nd
         Data Model for Interface Management <xref target="RFC8343" />, and A YANG Data Model for IP
         Management <xref target="RFC8344" />.</t>
 
-      <sourcecode name="ietf-ipv6-nd@2026-04-20.yang" type="yang" markers="true">
+      <sourcecode name="ietf-ipv6-nd@2026-11-02.yang" type="yang" markers="true">
 <![CDATA[
 module ietf-ipv6-nd {
   yang-version 1.1;
@@ -342,12 +358,12 @@ module ietf-ipv6-nd {
   import ietf-interfaces {
     prefix if;
     reference
-      "RFC 8343: A Yang Data Model for Interface Management";
+      "RFC 8343: A YANG Data Model for Interface Management";
   }
   import ietf-ip {
     prefix ip;
     reference
-      "RFC 8344: A Yang Data Model for IP Management";
+      "RFC 8344: A YANG Data Model for IP Management";
   }
 
   organization
@@ -390,22 +406,29 @@ module ietf-ipv6-nd {
      This version of this YANG module is part of RFC XXXX; see
      the RFC itself for full legal notices.";
 
-  // RFC Ed: replace '2026-04-20' with the module publication date
+  // RFC Ed: replace '2026-11-02' with the module publication date
   // the format is (YYYY-MM-DD)
 
   // replace XXXX with actual RFC number and remove
   // this note
 
-  revision 2026-04-20 {
+  revision 2026-11-02 {
     description
       "Initial version.";
     reference
       "RFC XXXX: YANG Data Model for IPv6 Neighbor Discovery";
   }
 
-  
+  /* Features */
+
+  feature auto-resolve {
+    description
+      "Indicates support for automated action when a
+       duplicate is detected by Enhanced DAD.";
+  }
+
   /* Groupings */
-  
+
   grouping nd-basic-statistics {
     description
       "Grouping for basic statistics for IPv6 ND messages.";
@@ -503,9 +526,7 @@ module ietf-ipv6-nd {
       description
         "Parameters of IPv6 ND.";
       leaf reachable-time {
-        type uint32 {
-          range "1..3600000";
-        }
+        type uint32;
         units "milliseconds";
         default "30000";
         description
@@ -531,20 +552,26 @@ module ietf-ipv6-nd {
         type boolean;
         default "false";
         description
-          "Controls whether sending of ICMP Redirect messages
+          "Controls whether the sending of ICMP Redirect messages
            on the interface is enabled or disabled.
             true -  Sending of ICMP Redirect messages is enabled,
-            false - Sending of ICMP Redirect messages is disabled.";
+            false - Sending of ICMP Redirect messages is disabled.
+
+           The default behaviour is implementation-specific and may  
+           depend on the deployment scenario. A deviation could be 
+           used to specify a implementation-specific default.";
         reference
           "RFC4861: Neighbor Discovery for IP version 6 (IPv6)
-                    Section 8";
+                    Section 8
+           RFC8504: IPv6 Node Requirements
+                    Section 5.4";
       }
       leaf proxy-na {
         type boolean;
         default "false";
         description
-          "Controls whether proxies for one or more other nodes by
-           sending proxy Neighbor Advertisement.
+          "Controls whether the router proxies for one or more other 
+           nodes by sending proxy Neighbor Advertisement.
             true -  Proxy NA is enabled,
             false - Proxy NA is disabled.";
         reference
@@ -558,7 +585,7 @@ module ietf-ipv6-nd {
           type boolean;
           default "false";
           description
-            "Controls whether Enhanced DAD algorithm is enabled or
+            "Controls whether the Enhanced DAD algorithm is enabled or
              disabled.";
           reference
             "RFC7527: Enhanced Duplicate Address Detection
@@ -566,14 +593,12 @@ module ietf-ipv6-nd {
         }
         leaf auto-resolve {
           when "../enable = 'true'";
+          if-feature auto-resolve;
           type boolean;
           default "false";
           description
-            "Controls whether the automated action is taken when
-             detecting duplicates. A trusted router can log a system
-             management message, drop the received ND message, and
-             block the untrusted IPv6 host nodes from which the
-             duplicate NS(DAD) or NA message was received.";
+            "Controls whether the automated action is enabled when
+             detecting duplicates.";
           reference
             "RFC7527: Enhanced Duplicate Address Detection
                       Section 5";
@@ -585,8 +610,14 @@ module ietf-ipv6-nd {
         config false;
         description
           "A collection of interface-related statistics about IPv6
-           ND messages.";
-        container ns-stats {
+           ND messages.
+
+           For all IPv6 ND interface counters, discontinuities in the
+           value can occur at re-initialization of the management
+           system and at other times as indicated by the value of
+           '../../statistics/discontinuity-time' in the
+           ietf-interfaces YANG module.";
+        container neighbor-solicitation {
           description
             "Statistics for Neighbor Solicitation packets.";
           uses nd-basic-statistics;
@@ -598,7 +629,7 @@ module ietf-ipv6-nd {
               "The total number of NS packets transmitted for NUD.";
           }          
         }
-        container na-stats {
+        container neighbor-advertisement {
           description
             "Statistics for Neighbor Advertisement packets.";
           uses nd-basic-statistics;
@@ -646,21 +677,21 @@ module ietf-ipv6-nd {
                transmitted.";
           }       
         }
-        container rs-stats {
+        container router-solicitation {
           description
             "Statistics for Router Solicitation packets.";
           uses nd-basic-statistics;
           uses nd-unicast-multicast-statistics;
           uses nd-drop-statistics;
         }  
-        container ra-stats {
+        container router-advertisement {
           description
             "Statistics for Router Advertisement packets.";
           uses nd-basic-statistics;
           uses nd-unicast-multicast-statistics;
           uses nd-drop-statistics;
         }  
-        container redirect-stats {
+        container redirect {
           description
             "Statistics for Redirect packets.";
           uses nd-basic-statistics;
@@ -681,8 +712,8 @@ module ietf-ipv6-nd {
       config false;
       description
         "The time that has passed since receipt of the last
-         reachability confirmation for the neighbor. Ignored when the
-         neighbor entry is static.";
+         reachability confirmation for the neighbor. This leaf
+         is present only for dynamic neighbor entries.";
       reference
         "RFC4861: Neighbor Discovery for IP version 6 (IPv6)
                   Section 7.3.3";
@@ -693,7 +724,8 @@ module ietf-ipv6-nd {
       </sourcecode>
     </section>
 
-    <section title="IANA Considerations">
+    <section>
+      <name>IANA Considerations</name>
       <t>IANA is requested to register the following URI in the "ns" registry within the "IETF XML
         Registry" group <xref target="RFC3688" />: </t>
 
@@ -715,7 +747,8 @@ module ietf-ipv6-nd {
               ]]></artwork>
     </section>
 
-    <section anchor="security" title="Security Considerations">
+    <section anchor="security">
+      <name>Security Considerations</name>
       <t>This section is modeled after the template described in Section 3.7.1 of <xref
           target="RFC9907" />.</t>
 
@@ -723,7 +756,7 @@ module ietf-ipv6-nd {
         YANG-based management protocols, such as the Network Configuration Protocol (NETCONF) <xref
           target="RFC6241" /> and RESTCONF <xref target="RFC8040" />. These YANG-based management
         protocols (1) have to use a secure transport layer (e.g., Secure Shell (SSH) <xref
-          target="RFC4252" />, TLS <xref target="RFC9846" />, and QUIC <xref target="RFC9000" />)
+          target="RFC4253" />, TLS <xref target="RFC9846" />, and QUIC <xref target="RFC9000" />)
         and (2) have to use mutual authentication.</t>
 
       <t>The Network Configuration Access Control Model (NACM) <xref target="RFC8341" /> provides
@@ -742,22 +775,39 @@ module ietf-ipv6-nd {
 
       <t>* /if:interfaces/if:interface/ip:ipv6/v6nd:nd/v6nd:reachable-time</t>
       <t>This leaf is used to consider a neighbor reachable since the last confirmation of
-        reachability,
-        which could be set to big values to prolong the effect of spoofing Neighbor Cache entries
-        or small values to cause unnecessary frequent NUDs.</t>
+        reachability. An excessively large value could prolong the use of stale or spoofed Neighbor
+        Cache entries, while an excessively small value could cause unnecessarily frequent NUDs.</t>
 
       <t>* /if:interfaces/if:interface/ip:ipv6/v6nd:nd/v6nd:retrans-timer</t>
-      <t>This leaf is used to set the interval of retransmitting Neighbor Solicitations, which could
-        allow DoS attacks.</t>
+      <t>This leaf is used to set the interval of retransmitting Neighbor Solicitations. An
+        excessively small value could cause excessive NS traffic and increase network load,
+        potentially resulting in denial of service.</t>
 
       <t>* /if:interfaces/if:interface/ip:ipv6/v6nd:nd/v6nd:redirect</t>
-      <t>This leaf is used to enable the sending of Redirect messages on an interface, which could
-        allow traffic to be misdirected, potentially resulting in traffic hijacking,
-        man-in-the-middle attacks, or DoS attacks.</t>
+      <t>This leaf is used to enable the sending of Redirect messages on an interface. Unauthorized
+        or mistaken changes to this leaf could cause traffic to be misdirected, potentially
+        resulting in traffic hijacking, denial of service, or
+        on-path attacks. </t>
 
       <t>* /if:interfaces/if:interface/ip:ipv6/v6nd:nd/v6nd:proxy-na</t>
-      <t>This leaf is used to enable proxy Neighbor Advertisement on an interface, which could allow
-        spoofing traffic to be injected.</t>
+      <t>This leaf is used to enable proxy Neighbor Advertisement on an interface. Unauthorized
+        or mistaken changes to this leaf could cause traffic to be misdirected, potentially enabling
+        traffic interception or denial of service.</t>
+
+      <t>* /if:interfaces/if:interface/ip:ipv6/v6nd:nd/v6nd:enhanced-dad/v6nd:enable</t>
+      <t>This leaf is used to enable Enhanced DAD algorithm on an interface. Unauthorized or
+        mistaken changes to
+        this
+        leaf could disable Enhanced DAD, causing looped back NS (DAD) messages to be incorrectly
+        interpreted as indicating duplicate addresses and potentially preventing legitimate IPv6
+        addresses from being configured.</t>
+
+      <t>* /if:interfaces/if:interface/ip:ipv6/v6nd:nd/v6nd:enhanced-dad/v6nd:auto-resolve</t>
+      <t>This leaf is used to enable the automated resolution when detecting duplicates by the
+        Enhanced
+        DAD algorithm
+        on an interface, which could trigger automated actions that affect legitimate hosts or cause
+        ND messages to be dropped, potentially resulting in denial of service. </t>
 
       <!-- Readable nodes section: -->
       <t>Some of the readable data nodes in this YANG module may be considered
@@ -769,21 +819,31 @@ module ietf-ipv6-nd {
 
       <t>* /if:interfaces/if:interface/ip:ipv6/ip:neighbor/v6nd:age</t>
       <t>Unauthorized access to this node may disclose information about
-        IPv6 neighbor reachability and activity patterns on the network.</t>
+        IPv6 neighbor reachability and behavior patterns on the network.</t>
 
       <t>* /if:interfaces/if:interface/ip:ipv6/v6nd:nd/v6nd:redirect</t>
       <t>* /if:interfaces/if:interface/ip:ipv6/v6nd:nd/v6nd:proxy-na</t>
       <t>* /if:interfaces/if:interface/ip:ipv6/v6nd:nd/v6nd:enhanced-dad</t>
-      <t>Unauthorized access to these nodes may disclose device behavior
+      <t>Unauthorized access to these nodes may disclose behavior patterns
         and security-related configuration of IPv6 Neighbor Discovery
         functions.</t>
+
+      <t>* /if:interfaces/if:interface/ip:ipv6/v6nd:nd/v6nd:statistics</t>
+      <t>Unauthorized access to this subtree may disclose information about neighbor activity and
+        behavior patterns,
+        including probing, packet drops and redirect.</t>
     </section>
 
-    <section anchor="ack" title="Acknowledgments">
+    <section anchor="ack">
+      <name>Acknowledgments</name>
       <t>The authors would like to thank Bin Han, Acee Lindem, Jen Linkova, Éric Vyncke, Changwang
-        Lin, and many
-        others for their helpful comments and suggestions.</t>
-      <t>Thanks to Ebben Aries for the review and comments.</t>
+        Lin, and many others for their helpful comments and suggestions.</t>
+      <t>Thanks to Ebben Aries for the YANG Doctors review.</t>
+      <t>Thanks to Yaroslav Rosomakho for the SECDIR review.
+        Thanks to Carlos Pignataro for the INTDIR review.
+        Thanks to Roni Even for the GENART review.
+        Thanks to Tina Tsou for the OPSDIR review.
+      </t>
     </section>
 
   </middle>
@@ -791,7 +851,8 @@ module ietf-ipv6-nd {
   <back>
     <references>
       <name>References</name>
-      <references title="Normative References">
+      <references>
+        <name>Normative References</name>
         <xi:include href="http://xml.resource.org/public/rfc/bibxml/reference.RFC.3688.xml" />
         <xi:include href="http://xml.resource.org/public/rfc/bibxml/reference.RFC.4861.xml" />
         <xi:include href="http://xml.resource.org/public/rfc/bibxml/reference.RFC.4862.xml" />
@@ -803,12 +864,13 @@ module ietf-ipv6-nd {
         <xi:include href="http://xml.resource.org/public/rfc/bibxml/reference.RFC.8343.xml" />
         <xi:include href="http://xml.resource.org/public/rfc/bibxml/reference.RFC.8344.xml" />
         <xi:include href="http://xml.resource.org/public/rfc/bibxml/reference.RFC.8349.xml" />
+        <xi:include href="http://xml.resource.org/public/rfc/bibxml/reference.RFC.8504.xml" />
         <xi:include href="http://xml.resource.org/public/rfc/bibxml/reference.RFC.9911.xml" />
-
       </references>
 
-      <references title="Informative References">
-        <xi:include href="http://xml.resource.org/public/rfc/bibxml/reference.RFC.4252.xml" />
+      <references>
+        <name>Informative References</name>
+        <xi:include href="http://xml.resource.org/public/rfc/bibxml/reference.RFC.4253.xml" />
         <xi:include href="http://xml.resource.org/public/rfc/bibxml/reference.RFC.6241.xml" />
         <xi:include href="http://xml.resource.org/public/rfc/bibxml/reference.RFC.6775.xml" />
         <xi:include href="http://xml.resource.org/public/rfc/bibxml/reference.RFC.8040.xml" />
@@ -822,21 +884,20 @@ module ietf-ipv6-nd {
         <xi:include href="http://xml.resource.org/public/rfc/bibxml/reference.RFC.9907.xml" />
         <xi:include
           href="https://bib.ietf.org/public/rfc/bibxml3/reference.I-D.ietf-intarea-arp-yang-model.xml" />
-
       </references>
     </references>
 
     <!-- appendix -->
-    <section anchor="example"
-      title="Example Proxy Neighbor Advertisement, Redirect, NUD, and DAD Configuration">
+    <section anchor="example">
+      <name>Example Proxy Neighbor Advertisement, Redirect, NUD, and DAD Configuration</name>
 
       <t>This example illustrates the configuration of enabling proxy Neighbor Advertisement,
-        Redirect, NUD, DAD, and enhanced DAD on interface eth0 with setting the
-        "dup-addr-detect-transmits" leaf as 2, the "reachable-time" leaf as 40000 milliseconds, and
-        the "retrans-timer" leaf as 2000 milliseconds, using the ietf-interfaces module <xref
+        Redirect, NUD, DAD, and Enhanced DAD on interface eth0 with setting the
+        "dup-addr-detect-transmits" leaf to 2, the "reachable-time" leaf to 40,000 milliseconds, and
+        the "retrans-timer" leaf to 2,000 milliseconds, using the ietf-interfaces module <xref
           target="RFC8343" />, the ietf-ip module <xref
           target="RFC8344" />, and the IPv6 ND module.</t>
-      <sourcecode type="xml" markers="false"><![CDATA[
+      <sourcecode type="xml" markers="true"><![CDATA[
 <interfaces xmlns="urn:ietf:params:xml:ns:yang:ietf-interfaces"
   xmlns:ianaift="urn:ietf:params:xml:ns:yang:iana-if-type">
   <interface>
@@ -861,7 +922,7 @@ module ietf-ipv6-nd {
           </sourcecode>
 
       <t>The following is the same example using JSON format.</t>
-      <sourcecode type="xml" markers="false"><![CDATA[
+      <sourcecode type="json" markers="true"><![CDATA[
 {
   "ietf-interfaces:interfaces": {
     "interface": [
@@ -889,8 +950,8 @@ module ietf-ipv6-nd {
           </sourcecode>
     </section>
 
-
-    <section anchor="Coverage" title="Coverage of IPv6 ND Functions in YANG Modules">
+    <section anchor="Coverage">
+      <name>Coverage of IPv6 ND Functions and Parameters in YANG Modules</name>
       <t>This appendix summarizes the functional elements related to the IPv6 ND protocol and
         identifies whether they are covered by existing IETF YANG modules or defined in this
         document.</t>
@@ -903,7 +964,7 @@ module ietf-ipv6-nd {
           target="RFC4862" />, and Section 3.4 of <xref target="RFC8981" />.</t>
 
       <table>
-        <name>Coverage of IPv6 ND Functions in YANG Modules</name>
+        <name>Coverage of IPv6 ND Functions and Parameters in YANG Modules</name>
         <thead>
           <tr>
             <th align="left" colspan="1" rowspan="1">RFC<br />(Section)</th>
@@ -1039,8 +1100,9 @@ module ietf-ipv6-nd {
           <tr>
             <td align="left" colspan="1" rowspan="1">4861<br />s6.3.2</td>
             <td align="left" colspan="1" rowspan="1">LinkMTU</td>
-            <td align="left" colspan="1" rowspan="1">-</td>
-            <td align="left" colspan="1" rowspan="1">-</td>
+            <td align="left" colspan="1" rowspan="1">ietf-ip</td>
+            <td align="left" colspan="1" rowspan="1">/if:interfaces<br />/if:interface<br />
+              /ip:ipv6/ip:mtu</td>
           </tr>
           <tr>
             <td align="left" colspan="1" rowspan="1">4861<br />s6.3.2</td>
@@ -1067,7 +1129,7 @@ module ietf-ipv6-nd {
             <td align="left" colspan="1" rowspan="1">ietf-ipv6-nd</td>
             <td align="left" colspan="1" rowspan="1"> /if:interfaces<br />/if:interface<br />
               /ip:ipv6/v6nd:nd<br />/v6nd:retrans<br />-timer</td>
-          </tr>          
+          </tr>
           <tr>
             <td align="left" colspan="1" rowspan="1">4861<br />s7.2.8</td>
             <td align="left" colspan="1" rowspan="1">Proxy Neighbor<br />Advertisements</td>
@@ -1137,8 +1199,8 @@ module ietf-ipv6-nd {
     </section>
 
     <!-- contributors -->
-    <section numbered="false" toc="include" removeInRFC="false" anchor="contributors"
-      title="Contributors">
+    <section numbered="false" toc="include" removeInRFC="false" anchor="contributors">
+      <name>Contributors</name>
       <contact fullname="Bin Han">
         <organization showOnFrontPage="true">Huawei</organization>
         <address>
